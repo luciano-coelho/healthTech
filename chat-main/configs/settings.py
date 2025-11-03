@@ -46,9 +46,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "chatbot",
     "accounts",
-    "questions",
     "reconciliation",
 ]
 
@@ -59,9 +57,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "chatbot.middlewares.CleanupFileMiddleware",
-
-
     'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
@@ -158,8 +153,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# settings.py
-AUTH_USER_MODEL = 'chatbot.CustomUser'
+# Usando o modelo de usuário padrão do Django
+# AUTH_USER_MODEL = 'accounts.CustomUser'
 
 # Google AI API Configuration
 GOOGLE_AI_API_KEY = config('GOOGLE_AI_API_KEY', default='')

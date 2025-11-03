@@ -45,14 +45,13 @@
 
   <div class="menu">
     <div class="logo">
-  <a href="{% url 'chat_view' %}"><img class="logo" src="{% static 'img/logo-larissa.PNG' %}" alt="" /></a>
+  <a href="{% url 'home' %}"><img class="logo" src="{% static 'img/logo-larissa.PNG' %}" alt="Sistema Médico Larissa" /></a>
     </div>
     <div class="menu-items">
     <a class="menu-link-primary" href="{% url 'extrato_redirect' %}">Extrato</a>
     <a class="menu-link-primary" href="{% url 'advanced_search' %}">Pesquisa Avançada</a>
     {% if request.user.is_superuser %}
     <a class="menu-link-primary" href="{% url 'prices_list' %}">Catálogo de Preços</a>
-    <a class="menu-link-primary" href="{% url 'list-users' %}">Usuários</a>
     {% endif %}
     <a class="menu-link-primary" href="{% url 'logout' %}">Sair</a>
     </div>

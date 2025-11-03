@@ -6,6 +6,8 @@ from django.urls import reverse
 from pathlib import Path
 from decimal import Decimal
 from django.db.models import Sum
+import requests
+from django.conf import settings
 
 from .forms import RemittanceUploadForm, ProcedurePriceForm, AdvancedSearchForm
 from .models import RemittanceHeader, ProcedurePrice, PriceCatalog
@@ -14,7 +16,49 @@ from django.db.models import Q
 from django.contrib import messages
 from django.db import transaction
 from .services import import_hospital_pdf, parse_pdf
-from chatbot.views import call_gemini_api
+
+
+def call_gemini_api(message):
+    """
+    Chama a API do Google Gemini diretamente via REST.
+    Função movida do módulo chatbot para manter funcionalidade de IA no reconciliation.
+    """
+    try:
+        api_key = settings.GOOGLE_AI_API_KEY
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        
+        headers = {
+            'Content-Type': 'application/json',
+        }
+        
+        data = {
+            "contents": [
+                {
+                    "parts": [
+                        {
+                            "text": message
+                        }
+                    ]
+                }
+            ]
+        }
+        
+        response = requests.post(url, headers=headers, json=data, timeout=30)
+        
+        if response.status_code == 200:
+            result = response.json()
+            if 'candidates' in result and len(result['candidates']) > 0:
+                content = result['candidates'][0]['content']['parts'][0]['text']
+                return content
+            else:
+                return None
+        else:
+            print(f"Erro na API Gemini: {response.status_code} - {response.text}")
+            return None
+            
+    except Exception as e:
+        print(f"Erro ao chamar API Gemini: {e}")
+        return None
 
 def _norm_digits(s: str) -> str:
     return ''.join(ch for ch in str(s or '') if ch.isdigit())
@@ -348,7 +392,6 @@ from django.db.models import Q
 from django.contrib import messages
 from django.db import transaction
 from .services import import_hospital_pdf, parse_pdf
-from chatbot.views import call_gemini_api
 
 
 @login_required

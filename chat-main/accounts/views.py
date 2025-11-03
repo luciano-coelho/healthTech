@@ -3,7 +3,10 @@ from django.shortcuts import redirect, render
 
 
 def login(request):
-    
+    """
+    View de login para o sistema médico.
+    Após login bem-sucedido, redireciona para a página de upload de reconciliação.
+    """
     if request.method == "POST":
         username = request.POST["username"]
         password = request.POST["password"]
@@ -12,7 +15,7 @@ def login(request):
         
         if authenticate:
             auth.login(request, authenticate)
-            return redirect("chat_view")
+            return redirect("upload_remittance")  # Redireciona para reconciliation
 
         else:
             messages.info(request, 'Usuário ou Senha incorretos.')
@@ -23,6 +26,9 @@ def login(request):
 
 
 def logout(request):
+    """
+    View de logout que redireciona para a página de login.
+    """
     auth.logout(request)
     return redirect("login")
 
